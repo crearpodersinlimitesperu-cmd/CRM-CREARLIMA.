@@ -317,6 +317,34 @@
   .also{margin-top:26px;font-size:.92rem;color:var(--muted)}
   .also a{color:var(--gold);text-decoration:none;font-weight:600}
 
+  /* Formulario de contacto autorizado (Ley N° 29733) */
+  .lead-card{
+    max-width:740px;margin:34px auto 0;text-align:left;padding:28px 26px;border-radius:20px;
+    background:linear-gradient(160deg,rgba(232,193,100,.08),rgba(255,255,255,.02));
+    border:1px solid rgba(232,193,100,.34);box-shadow:0 18px 46px rgba(0,0,0,.38);
+  }
+  .lead-card h3{font-family:var(--display);font-size:1.28rem;color:var(--ink);margin:0 0 6px}
+  .lead-card .lead-sub{color:var(--muted);font-size:.9rem;margin:0 0 18px;line-height:1.5}
+  .lead-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  @media(max-width:640px){.lead-grid{grid-template-columns:1fr}}
+  .lead-field label{display:block;font-size:.76rem;font-weight:700;color:var(--gold);letter-spacing:.03em;margin-bottom:5px;text-transform:uppercase}
+  .lead-field input,.lead-field select,.lead-field textarea{
+    width:100%;box-sizing:border-box;padding:11px 13px;border-radius:11px;
+    border:1px solid var(--border);background:rgba(10,14,26,.92);color:var(--ink);
+    font-family:var(--body);font-size:.92rem;outline:none;transition:border-color .15s;
+    -webkit-user-select:text!important;-moz-user-select:text!important;user-select:text!important;
+  }
+  .lead-field input:focus,.lead-field select:focus,.lead-field textarea:focus{border-color:var(--gold)}
+  .lead-consent{
+    display:flex;align-items:flex-start;gap:10px;margin:16px 0 18px;padding:12px 14px;
+    border-radius:12px;background:rgba(15,23,42,.72);border:1px solid var(--border);
+    cursor:pointer;font-size:.82rem;line-height:1.5;color:var(--muted);
+  }
+  .lead-consent input{width:18px;height:18px;margin-top:2px;accent-color:#e8c164;flex:0 0 auto;cursor:pointer}
+  .lead-consent strong{color:var(--ink)}
+  .lead-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+  .lead-feedback{margin-top:12px;font-size:.88rem;font-weight:600;min-height:1.2em}
+
   /* FAQ */
   .faq-sec{background:var(--bg)}
   .faq-list{max-width:820px;margin-inline:auto}
@@ -697,6 +725,58 @@
         </a>
       </div>
     </div>
+    <div class="lead-card reveal" id="formulario-contacto">
+      <h3>Déjanos tus datos y autoriza que te contactemos</h3>
+      <p class="lead-sub">Si prefieres que nuestro equipo en Lima se comunique contigo con las fechas disponibles y opciones de inscripción, completa este formulario y marca tu autorización.</p>
+      <form id="crear-lead-form" novalidate>
+        <div class="lead-grid">
+          <div class="lead-field">
+            <label for="lead-nombre">Nombre completo *</label>
+            <input id="lead-nombre" name="nombre" type="text" required autocomplete="name" placeholder="Ej. Camila Paredes">
+          </div>
+          <div class="lead-field">
+            <label for="lead-whatsapp">WhatsApp *</label>
+            <input id="lead-whatsapp" name="whatsapp" type="tel" required autocomplete="tel" placeholder="Ej. +51 999 888 777">
+          </div>
+          <div class="lead-field">
+            <label for="lead-email">Correo electrónico (opcional)</label>
+            <input id="lead-email" name="email" type="email" autocomplete="email" placeholder="tu@correo.com">
+          </div>
+          <div class="lead-field">
+            <label for="lead-etapa">Etapa que te interesa</label>
+            <select id="lead-etapa" name="etapaInteres">
+              <option value="Capítulo Uno">Capítulo Uno (S/ 590)</option>
+              <option value="Capítulo Uno + Capítulo Dos">Capítulo Uno + Dos (S/ 2,080)</option>
+              <option value="Maestría del Juego">Maestría del Juego (S/ 3,700)</option>
+              <option value="Proceso Completo (C1+C2+MJ)">Proceso Completo C1+C2+MJ (S/ 4,250)</option>
+            </select>
+          </div>
+          <div class="lead-field">
+            <label for="lead-horario">Horario preferido de contacto</label>
+            <select id="lead-horario" name="horarioPreferido">
+              <option value="Cualquier horario">Cualquier horario</option>
+              <option value="Mañana (9:00 am - 1:00 pm)">Mañana (9:00 am - 1:00 pm)</option>
+              <option value="Tarde (2:00 pm - 6:00 pm)">Tarde (2:00 pm - 6:00 pm)</option>
+              <option value="Noche (6:00 pm - 9:00 pm)">Noche (6:00 pm - 9:00 pm)</option>
+            </select>
+          </div>
+          <div class="lead-field">
+            <label for="lead-consulta">Duda o comentario breve (opcional)</label>
+            <input id="lead-consulta" name="consulta" type="text" maxlength="320" placeholder="Ej. Quiero saber próximas fechas en Lima">
+          </div>
+        </div>
+        <label class="lead-consent" for="lead-autorizo">
+          <input id="lead-autorizo" name="autorizoContacto" type="checkbox" required>
+          <span><strong>Autorización expresa (Ley N° 29733):</strong> Autorizo a CREAR Poder Sin Límites (Creación Cuántica E.I.R.L., Banco de Datos PJ-2026-5545) a contactarme por WhatsApp, llamada o correo para brindarme información de fechas y cupos en Lima.</span>
+        </label>
+        <div class="lead-actions">
+          <button type="submit" class="btn btn-gold" id="lead-submit-btn">Enviar datos y autorizar contacto</button>
+          <span style="font-size:.8rem;color:var(--muted)">🔒 Datos protegidos · Canal ARCO: protecciondedatos@crearpsl.net</span>
+        </div>
+        <div class="lead-feedback" id="lead-feedback" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+
     <p class="also">Correo oficial: <a href="mailto:info.lima@crearpsl.net">info.lima@crearpsl.net</a> · Instagram <a href="https://instagram.com/crearpslperu" target="_blank" rel="noopener">@crearpslperu</a></p>
   </div>
 </section>
@@ -841,9 +921,13 @@
       if(shield) shield.classList.remove('active');
     }
     ['contextmenu','copy','cut','dragstart','selectstart'].forEach(function(evt){
-      document.addEventListener(evt, function(e){ e.preventDefault(); return false; }, { passive: false });
+      document.addEventListener(evt, function(e){
+        if(e.target && e.target.closest && e.target.closest('input, textarea, select')) return;
+        e.preventDefault(); return false;
+      }, { passive: false });
     });
     document.addEventListener('keydown', function(e){
+      var inField = e.target && e.target.closest && e.target.closest('input, textarea, select');
       var k = (e.key || '').toLowerCase();
       var ctrl = e.ctrlKey || e.metaKey;
       var isScreenshot = k === 'printscreen' || (e.metaKey && e.shiftKey && (k === '3' || k === '4' || k === '5' || k === 's')) || (ctrl && e.shiftKey && k === 's');
@@ -855,7 +939,7 @@
         try { if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(''); } catch(_){}
         return false;
       }
-      if(isDevTools || isCopyOrSave){
+      if(isDevTools || (isCopyOrSave && !inField)){
         e.preventDefault();
         if(k === 'p') showShield(1800);
         return false;
@@ -874,6 +958,211 @@
     window.addEventListener('focus', function(){ hideShield(); });
     window.addEventListener('beforeprint', function(){ showShield(0); });
     window.addEventListener('afterprint', function(){ hideShield(); });
+  })();
+
+  /* Telemetría autónoma de visitantes y captura de leads con autorización Ley N° 29733 */
+  (function(){
+    var WORKER_BASE = 'https://so-ar-copiloto.jose-sanchez-e01.workers.dev';
+    var EVENT_URL = WORKER_BASE + '/public/visitor-event';
+    var LEAD_URL = WORKER_BASE + '/public/visitor-lead';
+
+    function getOrCreateVisitorId(){
+      try {
+        var existing = localStorage.getItem('crear_psl_visitor_id');
+        if(existing && /^[a-zA-Z0-9_-]{6,72}$/.test(existing)) return existing;
+        var gen = 'vis_' + (window.crypto && crypto.randomUUID ? crypto.randomUUID().replace(/-/g,'').slice(0,20) : (Date.now().toString(36) + Math.random().toString(36).slice(2,10)));
+        localStorage.setItem('crear_psl_visitor_id', gen);
+        return gen;
+      } catch(_) {
+        return 'vis_' + Date.now().toString(36) + Math.random().toString(36).slice(2,8);
+      }
+    }
+    function getOrCreateSessionId(){
+      try {
+        var sid = sessionStorage.getItem('crear_psl_session_id');
+        if(sid && sid.length >= 6) return sid;
+        sid = 'ses_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2,8);
+        sessionStorage.setItem('crear_psl_session_id', sid);
+        return sid;
+      } catch(_) {
+        return 'ses_' + Date.now().toString(36);
+      }
+    }
+    function getUtm(){
+      var out = {};
+      try {
+        var sp = new URLSearchParams(window.location.search || '');
+        ['utm_source','utm_medium','utm_campaign'].forEach(function(k){
+          var v = sp.get(k); if(v) out[k] = v;
+        });
+      } catch(_){}
+      return out;
+    }
+
+    var visitorId = getOrCreateVisitorId();
+    var sessionId = getOrCreateSessionId();
+    var utm = getUtm();
+
+    function sendEvent(eventType, label, detail, secondsDelta, useBeacon){
+      var payload = {
+        visitorId: visitorId,
+        sessionId: sessionId,
+        eventType: eventType || 'interaction',
+        pagePath: window.location.pathname || '/infolima/',
+        pageTitle: document.title || 'Info Lima · CREAR PSL',
+        label: label || '',
+        detail: detail || '',
+        secondsDelta: secondsDelta || 0,
+        referrer: document.referrer || '',
+        screen: (window.screen && window.screen.width ? window.screen.width + 'x' + window.screen.height : ''),
+        language: navigator.language || '',
+        utm: utm
+      };
+      var body = JSON.stringify(payload);
+      if(useBeacon && navigator.sendBeacon){
+        try {
+          if(navigator.sendBeacon(EVENT_URL, new Blob([body], { type: 'application/json' }))) return;
+        } catch(_){}
+      }
+      try {
+        fetch(EVENT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: body,
+          keepalive: Boolean(useBeacon)
+        }).catch(function(){});
+      } catch(_){}
+    }
+
+    sendEvent('page_view', document.title || 'Info Lima', window.location.href, 0, false);
+
+    var seenSec = {};
+    if('IntersectionObserver' in window){
+      var secObs = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(!en.isIntersecting) return;
+          var key = en.target.id || en.target.className || '';
+          if(!key || seenSec[key]) return;
+          seenSec[key] = true;
+          var h = en.target.querySelector('h1,h2,h3');
+          sendEvent('section_view', 'Sección: ' + (h ? h.textContent.trim().slice(0,90) : key), '#' + key, 0, false);
+        });
+      }, { threshold: 0.3 });
+      document.querySelectorAll('section[id], section.trust-sec').forEach(function(el){ secObs.observe(el); });
+    }
+
+    var etapaSelect = document.getElementById('lead-etapa');
+    document.addEventListener('click', function(e){
+      var t = e.target && e.target.closest ? e.target.closest('a, button, summary') : null;
+      if(!t) return;
+      var txt = (t.textContent || '').trim().replace(/\s+/g,' ').slice(0,90);
+      var href = t.getAttribute('href') || '';
+      if(etapaSelect && /Capítulo Uno|C1 \+ C2|Maestría del Juego|Proceso Completo/i.test(txt)){
+        if(/Proceso Completo/i.test(txt)) etapaSelect.value = 'Proceso Completo (C1+C2+MJ)';
+        else if(/Maestría/i.test(txt)) etapaSelect.value = 'Maestría del Juego';
+        else if(/C1 \+ C2/i.test(txt)) etapaSelect.value = 'Capítulo Uno + Capítulo Dos';
+        else etapaSelect.value = 'Capítulo Uno';
+      }
+      if(/wa\.me/i.test(href) || t.classList.contains('wa-joyce') || t.classList.contains('wa-dina')){
+        sendEvent('whatsapp_click', 'Clic WhatsApp: ' + txt, href, 0, false);
+      } else if(t.tagName === 'SUMMARY'){
+        sendEvent('faq_open', 'FAQ: ' + txt, '', 0, false);
+      } else if(t.classList.contains('btn') || t.matches('.nav-links a')){
+        sendEvent('cta_click', 'Clic CTA: ' + txt, href, 0, false);
+      }
+    }, true);
+
+    var lastPing = Date.now();
+    function flushTime(beacon){
+      if(document.visibilityState === 'hidden' && !beacon) return;
+      var now = Date.now();
+      var sec = Math.round((now - lastPing) / 1000);
+      if(sec >= 10){
+        lastPing = now;
+        sendEvent('time_ping', 'Tiempo en página', sec + 's activos', sec, beacon);
+      }
+    }
+    setInterval(function(){ flushTime(false); }, 25000);
+    window.addEventListener('pagehide', function(){ flushTime(true); });
+    document.addEventListener('visibilitychange', function(){
+      if(document.visibilityState === 'hidden') flushTime(true);
+      else lastPing = Date.now();
+    });
+
+    var form = document.getElementById('crear-lead-form');
+    var feedback = document.getElementById('lead-feedback');
+    var submitBtn = document.getElementById('lead-submit-btn');
+    if(form){
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        var nombre = (document.getElementById('lead-nombre').value || '').trim();
+        var whatsapp = (document.getElementById('lead-whatsapp').value || '').trim();
+        var email = (document.getElementById('lead-email').value || '').trim();
+        var etapaInteres = (document.getElementById('lead-etapa').value || '').trim();
+        var horarioPreferido = (document.getElementById('lead-horario').value || '').trim();
+        var consulta = (document.getElementById('lead-consulta').value || '').trim();
+        var autorizo = document.getElementById('lead-autorizo').checked;
+
+        if(!nombre || nombre.length < 2){
+          feedback.style.color = '#f87171';
+          feedback.textContent = 'Por favor ingresa tu nombre completo.';
+          return;
+        }
+        if(whatsapp.replace(/\D/g,'').length < 7 && email.indexOf('@') === -1){
+          feedback.style.color = '#f87171';
+          feedback.textContent = 'Ingresa un número de WhatsApp o correo válido.';
+          return;
+        }
+        if(!autorizo){
+          feedback.style.color = '#f87171';
+          feedback.textContent = 'Debes marcar la casilla de autorización de contacto (Ley N° 29733) para enviar.';
+          return;
+        }
+
+        submitBtn.disabled = true;
+        feedback.style.color = '#e8c164';
+        feedback.textContent = 'Registrando tu solicitud y autorización...';
+
+        fetch(LEAD_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            visitorId: visitorId,
+            sessionId: sessionId,
+            pagePath: window.location.pathname || '/infolima/',
+            pageTitle: document.title || 'Info Lima · CREAR PSL',
+            referrer: document.referrer || '',
+            screen: (window.screen && window.screen.width ? window.screen.width + 'x' + window.screen.height : ''),
+            language: navigator.language || '',
+            utm: utm,
+            nombre: nombre,
+            whatsapp: whatsapp,
+            email: email,
+            etapaInteres: etapaInteres,
+            horarioPreferido: horarioPreferido,
+            consulta: consulta,
+            autorizoContacto: true,
+            autorizacionTexto: 'Autorizo a CREAR Poder Sin Límites (Creación Cuántica E.I.R.L., Banco de Datos PJ-2026-5545) a contactarme por WhatsApp, llamada o correo para brindarme información de fechas y cupos en Lima conforme a la Ley N° 29733.'
+          })
+        }).then(function(r){ return r.json(); })
+          .then(function(res){
+            submitBtn.disabled = false;
+            if(res && res.ok){
+              feedback.style.color = '#34d399';
+              feedback.textContent = '¡Gracias, ' + nombre + '! Recibimos tus datos y tu autorización de contacto. Nuestro equipo en Lima se comunicará contigo muy pronto.';
+              form.reset();
+            } else {
+              feedback.style.color = '#f87171';
+              feedback.textContent = (res && res.error) || 'No pudimos guardar tus datos. Intenta nuevamente.';
+            }
+          })
+          .catch(function(){
+            submitBtn.disabled = false;
+            feedback.style.color = '#f87171';
+            feedback.textContent = 'No pudimos conectar ahora. Puedes escribirnos directo a Joyce o Dina por WhatsApp.';
+          });
+      });
+    }
   })();
 </script>
 </body>
